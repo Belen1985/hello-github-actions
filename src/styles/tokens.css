@@ -1,0 +1,181 @@
+:root {
+  /* Brand palette — fresh & warm */
+  --bg: #FFFBF5;
+  --bg-soft: #FBF3E7;
+  --surface: #FFFFFF;
+  --surface-tint: #FFF3EA;
+
+  --coral: #F08A6F;
+  --coral-deep: #E47454;
+  --coral-soft: #FCE4DA;
+
+  --sage: #7FB08A;
+  --sage-deep: #5E9271;
+  --sage-soft: #E4F1E3;
+
+  --mustard: #E8BE6F;
+  --mustard-soft: #F8EBCB;
+
+  --sky: #82AAD6;
+  --sky-soft: #E3EDF8;
+
+  --lavender: #A99BD8;
+  --lavender-soft: #ECE8F7;
+
+  --ink: #3D3630;
+  --ink-2: #6B6157;
+  --muted: #A0968B;
+  --line: #F0E6D8;
+  --line-strong: #E6D9C5;
+
+  --danger: #E0605A;
+  --success: #5E9C74;
+
+  /* Typography */
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Georgia", "Songti SC", "SimSun", serif;
+
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-base: 15px;
+  --fs-md: 17px;
+  --fs-lg: 20px;
+  --fs-xl: 26px;
+  --fs-2xl: 34px;
+
+  /* Spacing */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+
+  /* Radius */
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 22px;
+  --r-xl: 30px;
+  --r-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 1px 2px rgba(120, 90, 60, 0.05), 0 2px 8px rgba(120, 90, 60, 0.05);
+  --shadow-md: 0 4px 16px rgba(120, 90, 60, 0.08);
+  --shadow-lg: 0 12px 34px rgba(120, 90, 60, 0.12);
+
+  --nav-h: 68px;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(900px 420px at 85% -80px, #FBE7C9 0%, rgba(251,231,201,0) 60%),
+    radial-gradient(760px 380px at -10% 0%, #FCE0D3 0%, rgba(252,224,211,0) 55%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-size: var(--fs-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+
+button { font-family: inherit; cursor: pointer; }
+
+input, textarea, select { font-family: inherit; }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.25; }
+
+p { margin: 0; }
+
+/* Shared primitives */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: var(--r-pill);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  line-height: 1;
+  padding: 11px 20px;
+  transition: transform .12s ease, box-shadow .12s ease, background .12s ease;
+  white-space: nowrap;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.btn-primary { background: var(--coral); color: #fff; box-shadow: 0 6px 16px rgba(240,138,111,.35); }
+.btn-primary:hover:not(:disabled) { background: var(--coral-deep); box-shadow: 0 8px 20px rgba(240,138,111,.45); }
+
+.btn-ghost { background: transparent; color: var(--ink-2); border: 1px solid var(--line-strong); }
+.btn-ghost:hover:not(:disabled) { background: var(--bg-soft); }
+
+.btn-soft { background: var(--coral-soft); color: var(--coral-deep); }
+.btn-soft:hover:not(:disabled) { background: #F8D2BE; }
+
+.btn-block { width: 100%; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+
+.pill-lang {
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: .3px;
+}
+.pill-ja { background: var(--coral-soft); color: var(--coral-deep); }
+.pill-en { background: var(--sky-soft); color: #4E7CB3; }
+.pill-ko { background: var(--lavender-soft); color: #7A68B4; }
+
+/* decorative floating shapes */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(1px);
+  pointer-events: none;
+}
+
+/* focus */
+:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #E4D7C5; border-radius: 8px; border: 2px solid var(--bg); }
+::-webkit-scrollbar-track { background: transparent; }
+
+.fade-in { animation: fadeIn .4s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px);} to { opacity:1; transform:none;} }
+
+@media (max-width: 720px) {
+  :root { --fs-2xl: 26px; --fs-xl: 22px; }
+}
